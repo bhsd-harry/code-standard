@@ -32,11 +32,15 @@
 		"oxlint-migrate": "oxlint-migrate.sh"
 	},
 	"peerDependencies": {
+		"@oxlint/migrate": "^1.0.0",
 		"eslint": "^10.0.0",
 		"oxlint": "^1.0.0",
 		"stylelint": ">=17.10.0"
 	},
 	"peerDependenciesMeta": {
+		"@oxlint/migrate": {
+			"optional": true
+		},
 		"eslint": {
 			"optional": true
 		},
@@ -51,28 +55,28 @@
 		"@eslint/js": "^10.0.1",
 		"@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
 		"@stylistic/eslint-plugin": "^5.10.0",
-		"@stylistic/stylelint-plugin": "^5.3.1",
-		"@types/node": "^26.6.5",
-		"@typescript-eslint/eslint-plugin": "^8.72.0",
-		"@typescript-eslint/parser": "^8.72.0",
+		"@stylistic/stylelint-plugin": "^6.0.1",
+		"@types/node": "^26.6.6",
+		"@typescript-eslint/eslint-plugin": "^8.72.1",
+		"@typescript-eslint/parser": "^8.72.1",
 		"eslint-plugin-es-x": "^10.1.0",
-		"eslint-plugin-jsdoc": "^65.4.2",
+		"eslint-plugin-jsdoc": "^65.4.5",
 		"eslint-plugin-jsonc": "^3.4.2",
 		"eslint-plugin-n": "^18.5.0",
-		"eslint-plugin-oxlint": "^1.89.0",
+		"eslint-plugin-oxlint": "^1.92.0",
 		"eslint-plugin-promise": "^7.3.0",
-		"eslint-plugin-regexp": "^3.3.1",
+		"eslint-plugin-regexp": "^3.3.3",
 		"eslint-plugin-unicorn": "^79.0.0",
-		"eslint-plugin-yml": "^3.9.0",
-		"globals": "^17.13.0",
-		"markdownlint": "^0.42.0",
+		"eslint-plugin-yml": "^3.10.0",
+		"globals": "^17.14.0",
+		"markdownlint": "^0.42.1",
 		"stylelint-plugin-use-baseline": "^1.4.8",
-		"stylelint-config-recommended": "^18.0.0"
+		"stylelint-config-recommended": "^19.0.0"
 	},
 	"devDependencies": {
-		"@oxlint/migrate": "^1.89.0",
-		"eslint": "^10.14.0",
-		"oxlint": "^1.89.0"
+		"@oxlint/migrate": "^1.92.0",
+		"eslint": "^10.15.0",
+		"oxlint": "^1.92.0"
 	},
 	"engines": {
 		"node": "^26.0.0"
