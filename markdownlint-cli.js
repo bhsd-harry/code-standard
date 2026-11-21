@@ -11,10 +11,17 @@ if (cwd) {
 
 const ignoreFile = '.markdownlintignore',
 	configFile = '.markdownlint.json',
-	exclude = fs.existsSync(ignoreFile)
+	ignores = fs.existsSync(ignoreFile)
 		? fs.readFileSync(ignoreFile, 'utf8').split('\n').filter(Boolean)
 		: ['node_modules/**'],
-	files = fs.globSync('**/*.md', {exclude}),
+	exclude = ignores.filter(ignore => !ignore.startsWith('!')),
+	include = ignores.filter(ignore => ignore.startsWith('!')).map(ignore => ignore.slice(1)),
+	files = [
+		...new Set([
+			...fs.globSync('**/*.md', {exclude}),
+			...include.flatMap(pattern => fs.globSync(pattern)),
+		]),
+	],
 	config = fs.existsSync(configFile) ? readConfig(configFile) : undefined,
 	results = lint({files, config});
 let nErr = 0;

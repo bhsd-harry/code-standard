@@ -1325,6 +1325,7 @@ export const ignores = {
 			'no-trailing-dynamic-import-commas',
 		]),
 		'es-x/no-regexp-lookbehind-assertions': 2,
+		'prefer-object-has-own': 0,
 		'unicorn/prefer-array-last-methods': 0,
 		'unicorn/prefer-at': 0,
 		'unicorn/prefer-bigint-literals': 0,
@@ -1338,19 +1339,39 @@ export const ignores = {
 	distES10 = getConfig({
 		...off(esX.configs['flat/restrict-to-es2019'].rules, ['no-global-this']),
 		'es-x/no-regexp-lookbehind-assertions': 2,
+		'prefer-object-has-own': 0,
 	}, 10);
 
 /**
  * 兼容Oxlint的配置项
  * @param {import('eslint').Linter.Config[]} configs ESLint配置项
  * @param {string} cwd .oxlintrc.json所在目录
+ * @throws `RangeError` 不支持传入带有通配符的文件规则项
  */
-export const getOxlintConfig = (configs, cwd = process.cwd()) => process.env.MIGRATE
-	? configs.filter(({files: fs}) => !fs || fs.some(f => /\.[cm]?[jt]s$/u.test(f)))
-	: [
-		...configs,
-		...oxlint.buildFromOxlintConfigFile(path.join(cwd, '.oxlintrc.json')),
-	];
+export const getOxlintConfig = (configs, cwd = process.cwd()) => {
+	if (!process.env.MIGRATE) {
+		return [
+			...configs,
+			...oxlint.buildFromOxlintConfigFile(path.join(cwd, '.oxlintrc.json')),
+		];
+	}
+	const filteredConfigs = [];
+	for (const config of configs) {
+		const fs = config.files;
+		if (!fs) {
+			filteredConfigs.push(config);
+			continue;
+		}
+		for (const f of fs) {
+			if (/\.[cm]?[jt]s$/u.test(f)) {
+				filteredConfigs.push(config);
+			} else if (f.endsWith('*') || /[[{]/u.test(f.slice(f.lastIndexOf('.')))) {
+				throw new RangeError('不支持传入带有通配符的文件规则项！');
+			}
+		}
+	}
+	return filteredConfigs;
+};
 
 /**
  * 添加ESLint配置项
