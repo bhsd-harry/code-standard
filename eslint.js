@@ -1205,16 +1205,7 @@ export const ignores = {
 						},
 					},
 				],
-				'@stylistic/type-annotation-spacing': [
-					2,
-					{
-						before: false,
-						after: true,
-						overrides: {
-							arrow: 'ignore',
-						},
-					},
-				],
+				'@stylistic/type-annotation-spacing': 2,
 				'@stylistic/type-generic-spacing': 2,
 				'@stylistic/type-named-tuple-spacing': 2,
 				'jsdoc/check-types': 0,

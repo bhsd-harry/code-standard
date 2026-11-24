@@ -54,11 +54,11 @@
 	"dependencies": {
 		"@eslint/js": "^10.0.1",
 		"@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
-		"@stylistic/eslint-plugin": "^5.10.0",
+		"@stylistic/eslint-plugin": "^6.0.1",
 		"@stylistic/stylelint-plugin": "^6.0.1",
 		"@types/node": "^26.6.6",
-		"@typescript-eslint/eslint-plugin": "^8.72.1",
-		"@typescript-eslint/parser": "^8.72.1",
+		"@typescript-eslint/eslint-plugin": "^8.73.0",
+		"@typescript-eslint/parser": "^8.73.0",
 		"eslint-plugin-es-x": "^10.1.0",
 		"eslint-plugin-jsdoc": "^65.4.5",
 		"eslint-plugin-jsonc": "^3.4.2",
@@ -71,7 +71,7 @@
 		"globals": "^17.14.0",
 		"markdownlint": "^0.42.1",
 		"stylelint-plugin-use-baseline": "^1.4.8",
-		"stylelint-config-recommended": "^19.0.0"
+		"stylelint-config-recommended": "^19.1.0"
 	},
 	"devDependencies": {
 		"@oxlint/migrate": "^1.92.0",

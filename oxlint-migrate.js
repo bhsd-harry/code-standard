@@ -15,6 +15,7 @@ Object.assign(
 	},
 	Boolean(sub) || {
 		options: {
+			denyWarnings: true,
 			reportUnusedDisableDirectives: 'warn',
 			respectEslintDisableDirectives: false,
 		},
