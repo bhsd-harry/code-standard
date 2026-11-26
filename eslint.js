@@ -280,7 +280,6 @@ export const ignores = {
 			'unicorn/prefer-promise-static-methods': 2,
 			'unicorn/prefer-prototype-methods': 2,
 			'unicorn/prefer-reflect-apply': 2,
-			'unicorn/prefer-regexp-test': 2,
 			'unicorn/prefer-short-escape-sequences': 2,
 			'unicorn/prefer-simple-condition-first': 2,
 			'unicorn/prefer-simple-sort-comparator': 2,
@@ -663,17 +662,6 @@ export const ignores = {
 		{
 			plugins: {'@stylistic': stylistic},
 			rules: {
-				'@stylistic/array-bracket-newline': [
-					2,
-					{
-						multiline: true,
-					},
-				],
-				'@stylistic/array-bracket-spacing': 2,
-				'@stylistic/array-element-newline': [
-					2,
-					'consistent',
-				],
 				'@stylistic/arrow-parens': [
 					2,
 					'as-needed',
@@ -696,15 +684,7 @@ export const ignores = {
 					'property',
 				],
 				'@stylistic/eol-last': 2,
-				'@stylistic/function-call-argument-newline': [
-					2,
-					'consistent',
-				],
 				'@stylistic/function-call-spacing': 2,
-				'@stylistic/function-paren-newline': [
-					2,
-					'multiline-arguments',
-				],
 				'@stylistic/indent': [
 					2,
 					'tab',
@@ -731,6 +711,19 @@ export const ignores = {
 					'always',
 					{
 						exceptAfterSingleLine: true,
+					},
+				],
+				'@stylistic/list-style': [
+					2,
+					{
+						empty: 'never',
+						overrides: {
+							'{}': {
+								singleLine: {
+									spacing: 'never',
+								},
+							},
+						},
 					},
 				],
 				'@stylistic/max-len': [
@@ -786,20 +779,6 @@ export const ignores = {
 				],
 				'@stylistic/no-trailing-spaces': 2,
 				'@stylistic/no-whitespace-before-property': 2,
-				'@stylistic/object-curly-newline': [
-					2,
-					{
-						multiline: true,
-						consistent: true,
-					},
-				],
-				'@stylistic/object-curly-spacing': 2,
-				'@stylistic/object-property-newline': [
-					2,
-					{
-						allowAllPropertiesOnSameLine: true,
-					},
-				],
 				'@stylistic/one-var-declaration-per-line': 2,
 				'@stylistic/operator-linebreak': [
 					2,
