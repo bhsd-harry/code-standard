@@ -299,7 +299,6 @@ export const ignores = {
 			'unicorn/prefer-switch': 2,
 			'unicorn/prefer-ternary': 2,
 			'unicorn/prefer-toggle-attribute': 2,
-			'unicorn/prefer-uint8array-base64': 2,
 			'unicorn/prefer-url-href': 2,
 			'unicorn/prefer-url-search-parameters': 2,
 			'unicorn/prefer-while-loop-condition': 2,
@@ -335,6 +334,7 @@ export const ignores = {
 		'unicorn/prefer-promise-with-resolvers': 2,
 		'unicorn/prefer-set-methods': 2,
 		'unicorn/prefer-structured-clone': 2,
+		'unicorn/prefer-uint8array-base64': 2,
 	},
 	general = [
 		js.configs.recommended,
