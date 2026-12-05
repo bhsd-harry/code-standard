@@ -3,6 +3,7 @@ import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
 import promise from 'eslint-plugin-promise';
 import regexp from 'eslint-plugin-regexp';
+import redos from 'eslint-plugin-redos';
 import unicorn from 'eslint-plugin-unicorn';
 import jsdoc from 'eslint-plugin-jsdoc';
 import eslintComments from '@eslint-community/eslint-plugin-eslint-comments';
@@ -843,6 +844,42 @@ export const ignores = {
 			},
 		},
 	],
+	reDoS = [
+		{
+			files: ['**/*.ts'],
+			plugins: {redos},
+			rules: {
+				'redos/no-vulnerable': [
+					2,
+					{
+						cache: true,
+					},
+				],
+			},
+		},
+		{
+			files: ['test/**/*.ts'],
+			rules: {
+				'redos/no-vulnerable': 0,
+			},
+		},
+	],
+	dummyReDoS = {
+		plugins: {
+			redos: {
+				rules: {
+					'no-vulnerable': {
+						create() {
+							return {};
+						},
+					},
+				},
+			},
+		},
+		rules: {
+			'redos/no-vulnerable': 2,
+		},
+	},
 	jsDoc = {
 		plugins: {jsdoc},
 		rules: {

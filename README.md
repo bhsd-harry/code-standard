@@ -19,3 +19,21 @@ current working directory).
 
 If you want to exclude certain files, you can create a `.markdownlintignore`
 file in the same directory with the glob patterns to ignore one per line.
+
+## Command line interface for Oxlint
+
+This package provides a command line interface for [Oxlint](https://oxc.rs/docs/guide/usage/linter).
+
+```sh
+npx oxlint-migrate [path] [cwd] [subdir]
+```
+
+The optional `path` argument specifies the path to the ESLint configuration file.
+If not provided, `eslint.config.js` in the working directory will be used.
+
+The optional `cwd` argument specifies the path to the working directory. If not
+provided, the current working directory will be used.
+
+The optional `subdir` argument is necessary when the output Oxlint configuration
+file is not the root configuration. It prevents configuration items that are not
+applicable to the subdirectory from being included in the output configuration file.
