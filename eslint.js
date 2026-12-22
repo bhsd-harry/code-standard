@@ -86,6 +86,7 @@ export const ignores = {
 			'unicorn/default-export-style': 2,
 			'unicorn/empty-brace-spaces': 2,
 			'unicorn/error-message': 2,
+			'unicorn/escape-case': 2,
 			'unicorn/explicit-length-check': 2,
 			'unicorn/explicit-timer-delay': 2,
 			'unicorn/iteration-fallback-style': 2,
@@ -357,6 +358,12 @@ export const ignores = {
 				],
 				'no-constant-binary-expression': 2,
 				'no-constructor-return': 2,
+				'no-duplicate-imports': [
+					2,
+					{
+						allowSeparateTypeImports: true,
+					},
+				],
 				'no-fallthrough': 2,
 				'no-inner-declarations': [
 					2,
@@ -561,6 +568,7 @@ export const ignores = {
 				],
 				'no-useless-concat': 2,
 				'no-useless-constructor': 2,
+				'no-useless-rename': 2,
 				'no-useless-return': 2,
 				'no-var': 2,
 				'no-void': [
@@ -1190,9 +1198,9 @@ export const ignores = {
 				'@typescript-eslint/no-unsafe-assignment': 0,
 				'@typescript-eslint/no-unsafe-call': 0,
 				'@typescript-eslint/no-unsafe-enum-assignment': 2,
+				'@typescript-eslint/no-unsafe-operand': 2,
 				'@typescript-eslint/no-unsafe-return': 0,
-				'@typescript-eslint/no-useless-default-assignment': 2,
-				'@typescript-eslint/no-useless-empty-export': 2,
+				'@typescript-eslint/no-unused-destructure-type-properties': 2,
 				'@typescript-eslint/no-unused-vars': [
 					2,
 					{
@@ -1202,6 +1210,8 @@ export const ignores = {
 						ignoreRestSiblings: true,
 					},
 				],
+				'@typescript-eslint/no-useless-default-assignment': 2,
+				'@typescript-eslint/no-useless-empty-export': 2,
 				'@typescript-eslint/no-var-requires': 0,
 				'@typescript-eslint/non-nullable-type-assertion-style': 2,
 				'@typescript-eslint/prefer-for-of': 2,
