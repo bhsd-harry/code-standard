@@ -3,7 +3,7 @@ if [[ $2 == 'npm' ]]
 then
 	npm publish --tag "${3-latest}"
 else
-	npm run lint
+	node --run lint
 	if [[ $? -eq 0 ]]
 	then
 		gsed -i -E "s/\"version\": \".+\"/\"version\": \"$1\"/" package.json

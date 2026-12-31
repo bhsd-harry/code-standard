@@ -28,7 +28,7 @@
 		"ls": "npm i --package-lock-only && npm ls --package-lock-only -a --omit=dev",
 		"lint:ts": "oxlint && eslint --cache .",
 		"lint:md": "myMarkdownlint",
-		"lint": "npm run lint:ts && npm run lint:md",
+		"lint": "node --run lint:ts && node --run lint:md",
 		"migrate": "oxlint-migrate"
 	},
 	"bin": {
